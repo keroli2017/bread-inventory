@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="麵包庫存">
+  <meta name="apple-mobile-web-app-title" content="冷凍庫麵包">
   <title>冷凍庫麵包庫存</title>
-  <link rel="apple-touch-icon"4CA448D4-7E78-4F26-8615-3B3A2A188D5B.png">
+  <link rel="apple-touch-icon" href="4CA448D4-7E78-4F26-8615-3B3A2A188D5B.png?v=3">
   <style>
-    /* =========================================
+    /* ==========================================
        主題變數：桃紅極簡（預設） / 星光紫藍
-       ========================================= */
+       ========================================== */
     :root,
     [data-theme="pink"] {
       --bg: #FFF5F7;
@@ -25,45 +25,32 @@
       --divider: #F5E6EB;
       --summary-bg: #221A1C;
       --summary-text: #FFFFFF;
-      --summary-unit: #E91E63;
-      --alert-bg: #E91E63;
-      --alert-text: #FFFFFF;
-      --badge-bg: #E91E63;
-      --badge-text: #FFFFFF;
-      --zero-num: #B0A1A6;
-      --btn-minus-bg: #FFFFFF;
-      --btn-minus-border: #E8D5DC;
-      --btn-minus-text: #221A1C;
+      --summary-accent: #E91E63;
+      --btn-minus-bg: #F7F2F4;
+      --btn-minus-ink: #4A3D41;
+      --danger: #D32F2F;
       --shadow: 0 2px 10px rgba(34, 26, 28, 0.04);
     }
 
-    [data-theme="mystic"] {
-      --bg: #F8F7FC;
+    [data-theme="starlight"] {
+      --bg: #F3F5FB;
       --surface: #FFFFFF;
-      --ink: #2E2D98;
-      --muted: #7B7A9E;
-      --accent: #8383DE;
-      --accent-soft: #EFEFFA;
+      --ink: #1A1D2E;
+      --muted: #747B96;
+      --accent: #5B5FEF;
+      --accent-soft: #EAEBFF;
       --accent-text: #FFFFFF;
-      --border: #E2DFF2;
-      --divider: #ECEAF7;
-      --summary-bg: #2E2D98;
+      --border: #DDE2F2;
+      --divider: #E9ECF6;
+      --summary-bg: #1A1D2E;
       --summary-text: #FFFFFF;
-      --summary-unit: #EAE64B;
-      --alert-bg: #EAE64B;
-      --alert-text: #2E2D98;
-      --badge-bg: #EAE64B;
-      --badge-text: #2E2D98;
-      --zero-num: #B5B4CE;
-      --btn-minus-bg: #FFFFFF;
-      --btn-minus-border: #DCD9EE;
-      --btn-minus-text: #2E2D98;
-      --shadow: 0 2px 10px rgba(46, 45, 152, 0.05);
+      --summary-accent: #8B8FFF;
+      --btn-minus-bg: #F0F2F9;
+      --btn-minus-ink: #3B4058;
+      --danger: #DC2626;
+      --shadow: 0 2px 10px rgba(26, 29, 46, 0.05);
     }
 
-    /* =========================================
-       基礎重置與行動裝置防呆
-       ========================================= */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -72,534 +59,454 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
       -webkit-font-smoothing: antialiased;
       touch-action: manipulation;
     }
 
-    .app {
-      width: 100%;
-      max-width: 460px;
+    body {
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      max-width: 520px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
     }
 
-    /* =========================================
-       頂部標題列
-       ========================================= */
+    /* 頂部標題列 */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       gap: 8px;
     }
 
-    .header-title {
+    .header h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--ink);
-      white-space: nowrap;
+      letter-spacing: -0.5px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
-    .text-btn {
+    .btn-ghost {
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .text-btn.is-active {
-      color: var(--accent);
-      background-color: var(--accent-soft);
-    }
-
-    .add-pill-btn {
-      background-color: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 13px;
+      padding: 7px 10px;
       border-radius: 999px;
       cursor: pointer;
-      font-family: inherit;
+    }
+
+    .btn-ghost.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
-    .add-pill-btn:active {
-      transform: scale(0.96);
+    .btn-primary:active {
+      opacity: 0.85;
+      transform: scale(0.97);
     }
 
-    /* =========================================
-       頂部雙總覽卡片
-       ========================================= */
+    /* 頂部雙統計卡片 */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .summary-card {
-      height: 50px;
-      border-radius: 14px;
-      background-color: var(--summary-bg);
+      background: var(--summary-bg);
       color: var(--summary-text);
-      border-left: 4px solid var(--accent);
-      padding: 0 12px;
+      border-radius: 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: var(--shadow);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      border-left: 4px solid var(--summary-accent);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
 
-    .summary-card.is-alert {
-      background-color: var(--alert-bg);
-      color: var(--alert-text);
-      border-left-color: var(--alert-bg);
+    .summary-card.dimmed {
+      opacity: 0.48;
+    }
+
+    .summary-card:active {
+      transform: scale(0.98);
     }
 
     .summary-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0.9;
-      white-space: nowrap;
     }
 
     .summary-value {
-      display: inline-flex;
+      display: flex;
       align-items: baseline;
-      gap: 2px;
+      gap: 3px;
+      font-variant-numeric: tabular-nums;
     }
 
     .summary-num {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       line-height: 1;
-      font-variant-numeric: tabular-nums;
     }
 
     .summary-unit {
       font-size: 12px;
       font-weight: 700;
-      color: var(--summary-unit);
+      color: var(--summary-accent);
     }
 
-    .summary-card.is-alert .summary-unit {
-      color: var(--alert-text);
-      opacity: 0.9;
-    }
-
-    /* =========================================
-       清單表頭列
-       ========================================= */
+    /* 列表標頭（含智慧重新排序膠囊鈕） */
     .list-header {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 78px 104px;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 14px 6px 4px;
+      padding: 0 6px 8px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .list-header-left {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .list-title {
-      font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--ink);
     }
 
-    .list-sort-hint {
+    .sort-status {
       font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
       font-weight: 500;
-      color: var(--muted);
     }
 
-    .col-hints {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 86px;
-      flex-shrink: 0;
+    .sort-status.dirty {
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(233, 30, 99, 0.25);
+      animation: popIn 0.18s ease;
     }
 
-    .col-hint {
-      width: 40px;
+    @keyframes popIn {
+      0% { transform: scale(0.88); }
+      100% { transform: scale(1); }
+    }
+
+    .list-header-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       text-align: center;
-      font-size: 13px;
       font-weight: 800;
-      color: var(--muted);
-      line-height: 1;
-    }
-
-    .col-hint.is-plus {
+      font-size: 15px;
       color: var(--accent);
+      gap: 8px;
     }
 
-    /* =========================================
-       單一白色清單卡片與三欄定位
-       ========================================= */
-    .list-card {
-      background-color: var(--surface);
-      border-radius: 16px;
+    .list-header-right span:first-child {
+      color: var(--muted);
+    }
+
+    /* 品項清單卡片 */
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 18px;
       box-shadow: var(--shadow);
       overflow: hidden;
-      width: 100%;
       margin-bottom: 14px;
     }
 
     .item-row {
-      position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 78px 104px;
       align-items: center;
-      justify-content: space-between;
-      min-height: 54px;
-      padding: 10px 14px;
+      padding: 13px 12px 13px 16px;
       border-bottom: 1px solid var(--divider);
-      background-color: var(--surface);
+      gap: 6px;
     }
 
     .item-row:last-child {
       border-bottom: none;
     }
 
-    .item-row.is-aged {
-      border-left: 3px solid var(--accent);
-      padding-left: 11px;
+    .item-row.zero .item-name {
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    /* 左側區塊：限制最大寬度避免撞到正中央數字 */
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: calc(50% - 36px);
-      min-width: 0;
-    }
-
-    .delete-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      padding: 0;
+    .item-row.zero .item-qty-num {
+      color: var(--muted);
+      opacity: 0.45;
     }
 
     .item-info {
       min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      cursor: pointer;
     }
 
     .item-name {
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.25;
+      line-height: 1.3;
+      word-break: break-word;
     }
 
-    .item-row.is-zero .item-name {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .item-sub-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: transparent;
-      border: none;
-      padding: 0;
-      margin: 0;
-      font-family: inherit;
+    .item-meta {
       font-size: 12px;
       color: var(--muted);
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-      line-height: 1.2;
-    }
-
-    .aged-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 1px 5px;
-      border-radius: 999px;
-      line-height: 1.25;
-    }
-
-    /* 正中央數字：絕對水平置中於白色卡片正中央 */
-    .qty-display {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: inline-flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 2px;
-      background: transparent;
-      border: none;
-      padding: 4px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-    }
-
-    .qty-display:active {
-      background-color: var(--accent-soft);
-    }
-
-    .qty-num {
-      font-size: 25px;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--accent);
+      margin-top: 3px;
       font-variant-numeric: tabular-nums;
     }
 
-    .item-row.is-zero .qty-num {
-      color: var(--zero-num);
-      font-weight: 700;
+    /* 正中央精準對齊的數量欄位 */
+    .item-qty {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      cursor: pointer;
     }
 
-    .qty-unit {
+    .item-qty-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .item-qty-unit {
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
     }
 
-    /* 右側加減按鈕 */
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+    /* 右側加減按鈕區 */
+    .item-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .step-btn {
-      width: 40px;
-      height: 30px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 12px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
+      font-variant-numeric: tabular-nums;
       user-select: none;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      -webkit-user-select: none;
+      transition: transform 0.08s ease;
     }
 
-    .step-btn:active:not(:disabled) {
-      transform: scale(0.93);
+    .step-btn:active {
+      transform: scale(0.92);
     }
 
-    .step-btn.is-minus {
-      background-color: var(--btn-minus-bg);
-      border: 1px solid var(--btn-minus-border);
-      color: var(--btn-minus-text);
+    .step-btn.minus {
+      background: var(--btn-minus-bg);
+      color: var(--btn-minus-ink);
     }
 
-    .step-btn.is-minus:disabled {
+    .step-btn.minus:disabled {
       opacity: 0.35;
       cursor: default;
     }
 
-    .step-btn.is-plus {
-      background-color: var(--accent-soft);
-      border: 1px solid transparent;
+    .step-btn.plus {
+      background: var(--accent-soft);
       color: var(--accent);
+      border-color: transparent;
+    }
+
+    .edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini.danger {
+      color: var(--danger);
+      border-color: rgba(211, 47, 47, 0.25);
+      background: rgba(211, 47, 47, 0.06);
     }
 
     .empty-state {
-      padding: 28px 16px;
+      padding: 32px 16px;
       text-align: center;
-      font-size: 13.5px;
       color: var(--muted);
+      font-size: 14px;
     }
 
-    /* =========================================
-       底部補貨日期紀錄卡片
-       ========================================= */
-    .log-card {
-      background-color: var(--surface);
-      border-radius: 16px;
+    /* 底部補貨日期區塊 */
+    .restock-card {
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
-      padding: 12px 14px;
     }
 
-    .log-header {
+    .restock-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      gap: 10px;
     }
 
-    .log-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .log-add-btn {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border: none;
-      border-radius: 999px;
-      font-size: 12px;
+    .restock-title {
+      font-size: 14px;
       font-weight: 700;
-      padding: 5px 11px;
-      cursor: pointer;
-      font-family: inherit;
+      margin-bottom: 6px;
     }
 
-    .log-tags {
+    .restock-input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .date-input {
+      flex: 1;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .btn-soft {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .restock-history {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .log-tag {
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
+      align-items: center;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .log-tag-note {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .log-tag-del {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1;
-      padding: 0 2px;
-      cursor: pointer;
-    }
-
-    .log-empty {
-      font-size: 12.5px;
       color: var(--muted);
     }
 
-    /* =========================================
-       底部彈出視窗 (Bottom Sheets)
-       ========================================= */
-    .sheet-backdrop {
+    .restock-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(34, 26, 28, 0.42);
+      background: rgba(18, 12, 16, 0.45);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 100;
-      padding: 0;
+      padding: 12px;
     }
 
-    .sheet-backdrop.is-open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .sheet {
+    .modal {
+      background: var(--surface);
       width: 100%;
-      max-width: 460px;
-      background-color: var(--surface);
-      border-radius: 20px 20px 0 0;
-      padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+      max-width: 480px;
+      border-radius: 22px;
+      padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
       max-height: 86vh;
       overflow-y: auto;
-      animation: slideUp 0.18s ease-out;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .sheet-header {
+    .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
     }
 
-    .sheet-title {
-      margin: 0;
-      font-size: 16px;
+    .modal-title {
+      font-size: 18px;
       font-weight: 800;
-      color: var(--ink);
-    }
-
-    .sheet-close {
-      background: var(--bg);
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-size: 16px;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      margin: 0;
     }
 
     .form-group {
@@ -608,998 +515,752 @@
 
     .form-label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
-    .form-input {
+    .form-input, .form-select, .form-textarea {
       width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 10px;
       border: 1px solid var(--border);
-      background-color: var(--bg);
-      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
       font-size: 15px;
       font-family: inherit;
-      outline: none;
-    }
-
-    .form-input:focus {
-      border-color: var(--accent);
-      background-color: var(--surface);
-    }
-
-    .segment-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .segment-btn {
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background-color: var(--bg);
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .segment-btn.is-selected {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .primary-btn {
-      flex: 1;
-      height: 42px;
-      border-radius: 11px;
-      border: none;
-      background-color: var(--accent);
-      color: var(--accent-text);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .secondary-btn {
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background-color: var(--bg);
       color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      background: var(--bg);
     }
 
-    .settings-divider {
-      height: 1px;
-      background-color: var(--divider);
-      margin: 14px 0;
-    }
-
-    .settings-grid {
+    .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .settings-stack {
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-footer button {
+      flex: 1;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: var(--btn-minus-bg);
+      color: var(--btn-minus-ink);
+      border: none;
+    }
+
+    .setting-section {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .setting-section:last-child {
+      border-bottom: none;
+    }
+
+    .theme-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .action-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .danger-btn {
+    .btn-block {
       width: 100%;
-      height: 40px;
-      border-radius: 10px;
+      height: 42px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--accent);
-      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      font-family: inherit;
     }
 
-    .reset-confirm-box {
-      display: none;
-      background-color: var(--accent-soft);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
+    .btn-block.danger {
+      color: var(--danger);
+      border-color: rgba(211, 47, 47, 0.25);
     }
 
-    .reset-confirm-box.is-open {
-      display: block;
-    }
-
-    .reset-confirm-text {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0 0 8px;
-    }
-
-    /* =========================================
-       輕量提示條 (Toast)
-       ========================================= */
+    /* Toast 提示 */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(24px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(16px);
-      background-color: var(--ink);
+      bottom: max(28px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--summary-bg);
       color: #FFFFFF;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: all 0.2s ease;
       z-index: 200;
       white-space: nowrap;
     }
 
-    .toast.is-visible {
+    .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- 頂部標題與操作 -->
-    <header class="header">
-      <h1 class="header-title">冷凍庫麵包</h1>
-      <div class="header-actions">
-        <button type="button" id="editModeBtn" class="text-btn">編輯</button>
-        <button type="button" id="settingsBtn" class="text-btn">設定</button>
-        <button type="button" id="addBreadBtn" class="add-pill-btn">+ 新增</button>
-      </div>
-    </header>
 
-    <!-- 雙總覽卡片 -->
-    <section class="summary-grid" aria-label="庫存總覽">
-      <div id="euroSummaryCard" class="summary-card">
-        <span class="summary-label">歐包 / 佛卡夏</span>
-        <span class="summary-value">
-          <span id="euroTotalNum" class="summary-num">3</span>
-          <span class="summary-unit">顆</span>
-        </span>
-      </div>
-      <div id="sourdoughSummaryCard" class="summary-card">
-        <span class="summary-label">酸種麵包</span>
-        <span class="summary-value">
-          <span id="sourdoughTotalNum" class="summary-num">8</span>
-          <span class="summary-unit">片</span>
-        </span>
-      </div>
-    </section>
-
-    <!-- 清單表頭 -->
-    <div class="list-header">
-      <div class="list-header-left">
-        <span id="itemCountTitle" class="list-title">全部品項 (9)</span>
-        <span class="list-sort-hint">由多到少</span>
-      </div>
-      <div class="col-hints" aria-hidden="true">
-        <span class="col-hint">−</span>
-        <span class="col-hint is-plus">+</span>
-      </div>
+  <!-- 頂部標題列 -->
+  <header class="header">
+    <h1>冷凍庫麵包</h1>
+    <div class="header-actions">
+      <button id="editToggleBtn" class="btn-ghost" type="button">編輯</button>
+      <button id="settingsBtn" class="btn-ghost" type="button">設定</button>
+      <button id="addBtn" class="btn-primary" type="button">+ 新增</button>
     </div>
+  </header>
 
-    <!-- 單一完整品項卡片 -->
-    <main id="itemListCard" class="list-card" aria-label="麵包庫存清單"></main>
+  <!-- 分類統計卡片 -->
+  <section class="summary-grid">
+    <div class="summary-card" id="cardArtisan" data-filter="artisan">
+      <span class="summary-label">歐包 / 佛卡夏</span>
+      <span class="summary-value">
+        <span class="summary-num" id="sumArtisan">0</span>
+        <span class="summary-unit">顆</span>
+      </span>
+    </div>
+    <div class="summary-card" id="cardSourdough" data-filter="sourdough">
+      <span class="summary-label">酸種麵包</span>
+      <span class="summary-value">
+        <span class="summary-num" id="sumSourdough">0</span>
+        <span class="summary-unit">片</span>
+      </span>
+    </div>
+  </section>
 
-    <!-- 底部補貨日期紀錄 -->
-    <section class="log-card" aria-label="補貨日期紀錄">
-      <div class="log-header">
-        <span class="log-title">補貨日期紀錄</span>
-        <button type="button" id="addLogBtn" class="log-add-btn">+ 記錄</button>
-      </div>
-      <div id="logTagsContainer" class="log-tags"></div>
-    </section>
+  <!-- 清單標頭 -->
+  <div class="list-header">
+    <div class="list-header-left">
+      <span class="list-title" id="listCountLabel">全部品項 (0)</span>
+      <button id="sortBtn" class="sort-status" type="button">由多到少</button>
+    </div>
+    <div></div>
+    <div class="list-header-right" id="stepHeader">
+      <span>−</span>
+      <span>+</span>
+    </div>
   </div>
 
-  <!-- 1. 新增麵包 Bottom Sheet -->
-  <div id="addSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="addSheetTitle">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h2 id="addSheetTitle" class="sheet-title">新增麵包品項</h2>
-        <button type="button" class="sheet-close" data-close="addSheet" aria-label="關閉">×</button>
+  <!-- 麵包清單 -->
+  <main class="card" id="breadList"></main>
+
+  <!-- 補貨日期紀錄 -->
+  <section class="restock-card">
+    <div class="restock-title">補貨日期</div>
+    <div class="restock-input-group">
+      <input type="date" id="restockDateInput" class="date-input">
+      <button id="restockSaveBtn" class="btn-soft" type="button">記錄</button>
+    </div>
+    <div class="restock-history" id="restockHistory"></div>
+  </section>
+
+  <!-- 新增 / 編輯品項 Modal -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="itemModalTitle">新增麵包</h2>
+        <button class="btn-ghost" type="button" onclick="closeModal('itemModal')">✕</button>
       </div>
-      <form id="addBreadForm">
+      <form id="itemForm">
+        <input type="hidden" id="editItemId">
         <div class="form-group">
-          <label class="form-label" for="newBreadName">品項名稱</label>
-          <input id="newBreadName" class="form-input" type="text" placeholder="例如：核桃無花果歐包" required>
+          <label class="form-label" for="itemName">品項名稱</label>
+          <input class="form-input" id="itemName" type="text" required placeholder="例如：墨西哥辣椒酸種">
         </div>
-        <div class="form-group">
-          <label class="form-label">種類與單位</label>
-          <div class="segment-group">
-            <button type="button" id="typeEuroBtn" class="segment-btn is-selected" data-type="euro">歐包（顆 / -0.5）</button>
-            <button type="button" id="typeSourdoughBtn" class="segment-btn" data-type="sourdough">酸種（片 / -1）</button>
-          </div>
-        </div>
-        <div class="settings-grid">
+        <div class="form-row-2">
           <div class="form-group">
-            <label class="form-label" for="newBreadQty">初始數量</label>
-            <input id="newBreadQty" class="form-input" type="number" step="0.5" min="0" value="1" required>
+            <label class="form-label" for="itemCategory">分類</label>
+            <select class="form-select" id="itemCategory">
+              <option value="sourdough">酸種麵包</option>
+              <option value="artisan">歐包 / 佛卡夏</option>
+            </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="newBreadDate">冷凍日期</label>
-            <input id="newBreadDate" class="form-input" type="date">
+            <label class="form-label" for="itemUnit">單位</label>
+            <select class="form-select" id="itemUnit">
+              <option value="片">片</option>
+              <option value="顆">顆</option>
+              <option value="個">個</option>
+            </select>
           </div>
         </div>
-        <div class="btn-row">
-          <button type="submit" class="primary-btn">新增品項</button>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="itemQty">目前庫存</label>
+            <input class="form-input" id="itemQty" type="number" step="0.5" min="0" value="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="itemDate">冷凍日期</label>
+            <input class="form-input" id="itemDate" type="date">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" type="button" onclick="closeModal('itemModal')">取消</button>
+          <button class="btn-primary" type="submit">儲存</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 2. 編輯冷凍日期 Bottom Sheet -->
-  <div id="dateSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="dateSheetTitle">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h2 id="dateSheetTitle" class="sheet-title">修改冷凍日期</h2>
-        <button type="button" class="sheet-close" data-close="dateSheet" aria-label="關閉">×</button>
-      </div>
-      <form id="editDateForm">
-        <div class="form-group">
-          <label class="form-label" for="editDateInput" id="editDateLabel">冷凍日期</label>
-          <input id="editDateInput" class="form-input" type="date">
-        </div>
-        <div class="btn-row">
-          <button type="button" id="setTodayBtn" class="secondary-btn">設為今天</button>
-          <button type="submit" class="primary-btn">儲存日期</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 3. 編輯自訂數量 Bottom Sheet -->
-  <div id="qtySheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="qtySheetTitle">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h2 id="qtySheetTitle" class="sheet-title">修改庫存數量</h2>
-        <button type="button" class="sheet-close" data-close="qtySheet" aria-label="關閉">×</button>
-      </div>
-      <form id="editQtyForm">
-        <div class="form-group">
-          <label class="form-label" for="editQtyInput" id="editQtyLabel">輸入數量</label>
-          <input id="editQtyInput" class="form-input" type="number" step="0.1" min="0" required>
-        </div>
-        <div class="btn-row">
-          <button type="submit" class="primary-btn">儲存數量</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 4. 新增補貨紀錄 Bottom Sheet -->
-  <div id="logSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="logSheetTitle">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h2 id="logSheetTitle" class="sheet-title">新增補貨日期紀錄</h2>
-        <button type="button" class="sheet-close" data-close="logSheet" aria-label="關閉">×</button>
-      </div>
-      <form id="addLogForm">
-        <div class="form-group">
-          <label class="form-label" for="logDateInput">補貨日期</label>
-          <input id="logDateInput" class="form-input" type="date" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="logNoteInput">備註（選填）</label>
-          <input id="logNoteInput" class="form-input" type="text" placeholder="例如：補了 3 顆歐包">
-        </div>
-        <div class="btn-row">
-          <button type="submit" class="primary-btn">加入紀錄</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 5. 設定 Bottom Sheet -->
-  <div id="settingsSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle">
-    <div class="sheet">
-      <div class="sheet-header">
-        <h2 id="settingsSheetTitle" class="sheet-title">設定與備份</h2>
-        <button type="button" class="sheet-close" data-close="settingsSheet" aria-label="關閉">×</button>
+  <!-- 設定與備份 Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">設定與備份</h2>
+        <button class="btn-ghost" type="button" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">補貨警示紅線（低於等於此數值時亮起警示）</label>
-        <div class="settings-grid">
-          <div>
-            <label class="form-label" for="euroThresholdInput">歐包 / 佛卡夏（顆）</label>
-            <input id="euroThresholdInput" class="form-input" type="number" step="0.5" min="0">
-          </div>
-          <div>
-            <label class="form-label" for="sourdoughThresholdInput">酸種麵包（片）</label>
-            <input id="sourdoughThresholdInput" class="form-input" type="number" step="1" min="0">
-          </div>
+      <div class="setting-section">
+        <div class="form-label">介面主題</div>
+        <div class="theme-pills">
+          <button class="pill-btn" id="themePinkBtn" type="button" onclick="setTheme('pink')">桃紅極簡</button>
+          <button class="pill-btn" id="themeStarlightBtn" type="button" onclick="setTheme('starlight')">星光紫藍</button>
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">配色主題</label>
-        <div class="segment-group">
-          <button type="button" id="themePinkBtn" class="segment-btn" data-theme-choice="pink">桃紅極簡</button>
-          <button type="button" id="themeMysticBtn" class="segment-btn" data-theme-choice="mystic">星光紫藍</button>
+      <div class="setting-section">
+        <div class="form-label">快捷增減幅度</div>
+        <div class="theme-pills">
+          <button class="pill-btn" id="step1Btn" type="button" onclick="setStep(1)">±1（預設）</button>
+          <button class="pill-btn" id="stepHalfBtn" type="button" onclick="setStep(0.5)">±0.5（半片/半顆）</button>
         </div>
       </div>
 
-      <div class="settings-divider"></div>
+      <div class="setting-section">
+        <div class="form-label">清單工具</div>
+        <div class="action-stack">
+          <button class="btn-block" type="button" onclick="copyOutOfStock()">複製缺貨清單（庫存為 0）</button>
+          <button class="btn-block" type="button" onclick="exportBackup()">匯出 JSON 備份（複製到剪貼簿）</button>
+          <button class="btn-block" type="button" onclick="toggleImportBox()">匯入還原備份</button>
+        </div>
+        <div id="importBox" style="display:none; margin-top:10px;">
+          <textarea id="importTextarea" class="form-textarea" rows="4" placeholder="請貼上之前匯出的 JSON 備份文字"></textarea>
+          <button class="btn-primary" style="width:100%; margin-top:8px; height:40px;" type="button" onclick="confirmImport()">確認還原</button>
+        </div>
+      </div>
 
-      <div class="settings-stack">
-        <button type="button" id="copyRestockBtn" class="primary-btn">複製缺貨清單</button>
-        <div class="settings-grid">
-          <button type="button" id="exportJsonBtn" class="secondary-btn">匯出 JSON 備份</button>
-          <button type="button" id="importJsonBtn" class="secondary-btn">匯入 JSON 備份</button>
-        </div>
-        <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;">
-        <button type="button" id="resetTriggerBtn" class="danger-btn">重設為預設資料</button>
-        <div id="resetConfirmBox" class="reset-confirm-box">
-          <p class="reset-confirm-text">確定要清除目前變更並還原為預設 9 款麵包資料嗎？</p>
-          <div class="btn-row" style="margin-top: 0;">
-            <button type="button" id="cancelResetBtn" class="secondary-btn" style="flex:1;">取消</button>
-            <button type="button" id="confirmResetBtn" class="primary-btn">確定重設</button>
-          </div>
-        </div>
+      <div class="setting-section">
+        <button class="btn-block danger" type="button" onclick="resetDefaults()">重置回初始預設清單</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast 訊息 -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    (function () {
-      'use strict';
+    const STORAGE_KEY = 'bread_inventory_v5';
+    const LEGACY_KEYS = ['bread_inventory_v4', 'bread_inventory_v3', 'bread_inventory_v2', 'bread_inventory_v1', 'bread_inventory'];
 
-      const STORAGE_KEY = 'bread_inventory_v6';
+    const DEFAULT_ITEMS = [
+      { id: 'b1', name: '墨西哥辣椒酸種', category: 'sourdough', unit: '片', qty: 6, date: '2026-12-15' },
+      { id: 'b2', name: '香蕉酸種',       category: 'sourdough', unit: '片', qty: 2, date: '2026-12-15' },
+      { id: 'b3', name: '刺蔥藍莓歐包',   category: 'artisan',   unit: '顆', qty: 1, date: '2026-12-15' },
+      { id: 'b4', name: '洛神花歐包',     category: 'artisan',   unit: '顆', qty: 1, date: '2026-12-15' },
+      { id: 'b5', name: '馬告佛卡夏',     category: 'artisan',   unit: '顆', qty: 1, date: '2026-12-15' },
+      { id: 'b6', name: '荔枝桔皮酸種',   category: 'sourdough', unit: '片', qty: 0, date: '' },
+      { id: 'b7', name: '原味酸種',       category: 'sourdough', unit: '片', qty: 0, date: '' },
+      { id: 'b8', name: '荔枝桔皮歐包',   category: 'artisan',   unit: '顆', qty: 0, date: '' },
+      { id: 'b9', name: '桂圓酸種',       category: 'sourdough', unit: '片', qty: 0, date: '' }
+    ];
 
-      /**
-       * 預設資料（精確對應 9 款麵包與 12/15 庫存）
-       */
-      function getDefaultState() {
-        return {
-          theme: 'pink',
-          euroThreshold: 1,
-          sourdoughThreshold: 3,
-          items: [
-            { id: 'b1', name: '墨西哥辣椒酸種', type: 'sourdough', qty: 6, date: '2026-12-15', order: 0 },
-            { id: 'b2', name: '香蕉酸種', type: 'sourdough', qty: 2, date: '2026-12-15', order: 1 },
-            { id: 'b3', name: '刺蔥藍莓', type: 'euro', qty: 1, date: '2026-12-15', order: 2 },
-            { id: 'b4', name: '洛神花歐包', type: 'euro', qty: 1, date: '2026-12-15', order: 3 },
-            { id: 'b5', name: '馬告佛卡夏', type: 'euro', qty: 1, date: '2026-12-15', order: 4 },
-            { id: 'b6', name: '荔枝桔皮歐包', type: 'euro', qty: 0, date: '', order: 5 },
-            { id: 'b7', name: '原味酸種', type: 'sourdough', qty: 0, date: '', order: 6 },
-            { id: 'b8', name: '荔枝桔皮酸種', type: 'sourdough', qty: 0, date: '', order: 7 },
-            { id: 'b9', name: '桂圓酸種', type: 'sourdough', qty: 0, date: '', order: 8 }
-          ],
-          restockLogs: [
-            { id: 'r1', date: '2026-12-15', note: '' }
-          ]
-        };
-      }
+    let state = {
+      items: [],
+      restockDates: [],
+      theme: 'pink',
+      step: 1
+    };
 
-      let state = loadState();
-      let isEditMode = false;
-      let activeItemId = null;
-      let newBreadType = 'euro';
-      let toastTimer = null;
+    // 防跳動核心：鎖定畫面當前的顯示順序 ID 陣列
+    let displayOrder = [];
+    let activeFilter = 'all'; // 'all' | 'artisan' | 'sourdough'
+    let editMode = false;
 
-      /* =========================================
-         儲存與讀取（含完整 try/catch 防呆）
-         ========================================= */
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return getDefaultState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.items)) return getDefaultState();
-          return {
-            theme: parsed.theme === 'mystic' ? 'mystic' : 'pink',
-            euroThreshold: typeof parsed.euroThreshold === 'number' ? parsed.euroThreshold : 1,
-            sourdoughThreshold: typeof parsed.sourdoughThreshold === 'number' ? parsed.sourdoughThreshold : 3,
-            items: parsed.items,
-            restockLogs: Array.isArray(parsed.restockLogs) ? parsed.restockLogs : []
-          };
-        } catch (err) {
-          return getDefaultState();
-        }
-      }
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // 忽略無痕模式或受限環境寫入錯誤
-        }
-      }
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}`;
+    }
 
-      /* =========================================
-         日期與數值輔助函式
-         ========================================= */
-      function getTodayISO() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
+    function calcDaysSince(iso) {
+      if (!iso) return null;
+      const parts = iso.split('-').map(Number);
+      if (parts.length !== 3) return null;
+      const start = new Date(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.floor((today - start) / 86400000);
+      return diff < 0 ? 0 : diff;
+    }
 
-      function getDaysDiff(dateStr) {
-        if (!dateStr) return null;
-        const parts = dateStr.split('-').map(Number);
-        if (parts.length !== 3 || parts.some(isNaN)) return null;
-        const target = new Date(parts[0], parts[1] - 1, parts[2]);
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const diffMs = today.getTime() - target.getTime();
-        return Math.max(0, Math.floor(diffMs / 86400000));
-      }
+    function formatQty(val) {
+      const n = Number(val) || 0;
+      return Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10);
+    }
 
-      function formatShortDate(dateStr) {
-        if (!dateStr) return '';
-        const parts = dateStr.split('-');
-        if (parts.length !== 3) return dateStr;
-        return `${parts[1]}/${parts[2]}`;
-      }
-
-      function formatFullSlashDate(dateStr) {
-        if (!dateStr) return '';
-        return dateStr.replace(/-/g, '/');
-      }
-
-      function formatQty(num) {
-        const rounded = Math.round(num * 10) / 10;
-        return Number.isInteger(rounded) ? String(rounded) : String(rounded);
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.remove('is-visible');
-        }, 2000);
-      }
-
-      /* =========================================
-         主畫面渲染
-         ========================================= */
-      function applyTheme() {
-        document.documentElement.setAttribute('data-theme', state.theme);
-        document.getElementById('themePinkBtn').classList.toggle('is-selected', state.theme === 'pink');
-        document.getElementById('themeMysticBtn').classList.toggle('is-selected', state.theme === 'mystic');
-      }
-
-      function render() {
-        applyTheme();
-
-        // 1. 計算總覽卡片數據
-        let euroTotal = 0;
-        let sourdoughTotal = 0;
-        state.items.forEach((item) => {
-          if (item.type === 'euro') euroTotal += item.qty;
-          else sourdoughTotal += item.qty;
-        });
-
-        document.getElementById('euroTotalNum').textContent = formatQty(euroTotal);
-        document.getElementById('sourdoughTotalNum').textContent = formatQty(sourdoughTotal);
-
-        document.getElementById('euroSummaryCard').classList.toggle('is-alert', euroTotal <= state.euroThreshold);
-        document.getElementById('sourdoughSummaryCard').classList.toggle('is-alert', sourdoughTotal <= state.sourdoughThreshold);
-
-        // 2. 表頭品項數與編輯鈕狀態
-        document.getElementById('itemCountTitle').textContent = `全部品項 (${state.items.length})`;
-        const editBtn = document.getElementById('editModeBtn');
-        editBtn.textContent = isEditMode ? '完成' : '編輯';
-        editBtn.classList.toggle('is-active', isEditMode);
-
-        // 3. 排序：數量由大到小；同數量時有庫存者依日期由舊到新；最後依原始順序
-        const sortedItems = [...state.items].sort((a, b) => {
+    function computeSortedIds(items) {
+      return [...items]
+        .sort((a, b) => {
           if (b.qty !== a.qty) return b.qty - a.qty;
-          if (a.qty > 0 && b.qty > 0) {
-            const da = a.date || '9999-99-99';
-            const db = b.date || '9999-99-99';
-            if (da !== db) return da.localeCompare(db);
+          return (a.name || '').localeCompare(b.name || '', 'zh-Hant');
+        })
+        .map(it => it.id);
+    }
+
+    function isOrderDirty() {
+      const ideal = computeSortedIds(state.items);
+      if (ideal.length !== displayOrder.length) return true;
+      for (let i = 0; i < ideal.length; i++) {
+        if (ideal[i] !== displayOrder[i]) return true;
+      }
+      return false;
+    }
+
+    function syncDisplayOrder(forceSort = false) {
+      const existingIds = new Set(state.items.map(it => it.id));
+      if (forceSort || displayOrder.length === 0) {
+        displayOrder = computeSortedIds(state.items);
+        return;
+      }
+      // 保留現有順序，移除已刪除的，新增加到最上方
+      displayOrder = displayOrder.filter(id => existingIds.has(id));
+      for (const it of state.items) {
+        if (!displayOrder.includes(it.id)) {
+          displayOrder.unshift(it.id);
+        }
+      }
+    }
+
+    function loadState() {
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        for (const k of LEGACY_KEYS) {
+          const old = localStorage.getItem(k);
+          if (old) { raw = old; break; }
+        }
+      }
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.items = parsed;
+          } else if (parsed && Array.isArray(parsed.items)) {
+            state.items = parsed.items;
+            state.restockDates = Array.isArray(parsed.restockDates) ? parsed.restockDates : [];
+            state.theme = parsed.theme === 'starlight' ? 'starlight' : 'pink';
+            state.step = parsed.step === 0.5 ? 0.5 : 1;
           }
-          return (a.order ?? 0) - (b.order ?? 0);
-        });
+        } catch (e) {
+          console.error('讀取快取失敗，改用預設資料', e);
+        }
+      }
+      if (!state.items.length) {
+        state.items = DEFAULT_ITEMS.map(it => ({ ...it }));
+      }
+      document.documentElement.setAttribute('data-theme', state.theme);
+      syncDisplayOrder(true); // 開啟 App 時自動排好並鎖定
+    }
 
-        // 4. 渲染單一清單
-        const listCard = document.getElementById('itemListCard');
-        listCard.innerHTML = '';
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-        if (sortedItems.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-state';
-          empty.textContent = '目前沒有品項，點右上角「+ 新增」建立吧！';
-          listCard.appendChild(empty);
-        } else {
-          sortedItems.forEach((item) => {
-            const isZero = item.qty <= 0;
-            const unit = item.type === 'euro' ? '顆' : '片';
-            const step = item.type === 'euro' ? 0.5 : 1;
-            const days = !isZero && item.date ? getDaysDiff(item.date) : null;
-            const isAged = days !== null && days >= 30;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
 
-            const row = document.createElement('div');
-            row.className = 'item-row';
-            if (isZero) row.classList.add('is-zero');
-            if (isAged) row.classList.add('is-aged');
+    function render() {
+      // 1. 計算統計
+      let artisanSum = 0;
+      let sourdoughSum = 0;
+      for (const it of state.items) {
+        if (it.category === 'artisan') artisanSum += Number(it.qty) || 0;
+        else sourdoughSum += Number(it.qty) || 0;
+      }
+      document.getElementById('sumArtisan').textContent = formatQty(artisanSum);
+      document.getElementById('sumSourdough').textContent = formatQty(sourdoughSum);
 
-            // 左欄：刪除鈕（編輯模式）+ 品名 + 冷凍日期
-            const left = document.createElement('div');
-            left.className = 'item-left';
+      document.getElementById('cardArtisan').classList.toggle('dimmed', activeFilter === 'sourdough');
+      document.getElementById('cardSourdough').classList.toggle('dimmed', activeFilter === 'artisan');
 
-            if (isEditMode) {
-              const delBtn = document.createElement('button');
-              delBtn.type = 'button';
-              delBtn.className = 'delete-btn';
-              delBtn.textContent = '×';
-              delBtn.setAttribute('aria-label', `刪除 ${item.name}`);
-              delBtn.addEventListener('click', () => {
-                state.items = state.items.filter((x) => x.id !== item.id);
-                saveState();
-                render();
-                showToast(`已刪除「${item.name}」`);
-              });
-              left.appendChild(delBtn);
-            }
+      // 2. 依鎖定的 displayOrder 取出並套用篩選
+      const map = new Map(state.items.map(it => [it.id, it]));
+      const orderedItems = displayOrder
+        .map(id => map.get(id))
+        .filter(Boolean)
+        .filter(it => activeFilter === 'all' || it.category === activeFilter);
 
-            const info = document.createElement('div');
-            info.className = 'item-info';
+      const filterLabel = activeFilter === 'artisan' ? '歐包 / 佛卡夏' : activeFilter === 'sourdough' ? '酸種麵包' : '全部品項';
+      document.getElementById('listCountLabel').textContent = `${filterLabel} (${orderedItems.length})`;
 
-            const nameEl = document.createElement('div');
-            nameEl.className = 'item-name';
-            nameEl.textContent = item.name;
-            info.appendChild(nameEl);
+      // 3. 更新排序按鈕狀態（防跳動提示）
+      const sortBtn = document.getElementById('sortBtn');
+      const dirty = isOrderDirty();
+      sortBtn.classList.toggle('dirty', dirty);
+      sortBtn.textContent = dirty ? '↕ 重新排序' : '由多到少';
 
-            const subBtn = document.createElement('button');
-            subBtn.type = 'button';
-            subBtn.className = 'item-sub-btn';
-            if (isZero) {
-              subBtn.textContent = '無庫存';
-            } else if (item.date) {
-              const dateSpan = document.createElement('span');
-              dateSpan.textContent = `${formatShortDate(item.date)} · ${days}天`;
-              subBtn.appendChild(dateSpan);
-              if (isAged) {
-                const badge = document.createElement('span');
-                badge.className = 'aged-badge';
-                badge.textContent = '快吃';
-                subBtn.appendChild(badge);
-              }
+      // 4. 更新編輯按鈕與表頭
+      document.getElementById('editToggleBtn').classList.toggle('active', editMode);
+      document.getElementById('editToggleBtn').textContent = editMode ? '完成' : '編輯';
+      document.getElementById('stepHeader').style.visibility = editMode ? 'hidden' : 'visible';
+
+      // 5. 繪製清單
+      const listEl = document.getElementById('breadList');
+      if (!orderedItems.length) {
+        listEl.innerHTML = '<div class="empty-state">目前沒有符合條件的品項</div>';
+      } else {
+        const step = state.step;
+        const stepLabel = formatQty(step);
+        listEl.innerHTML = orderedItems.map(it => {
+          const isZero = (Number(it.qty) || 0) <= 0;
+          let metaText = '無庫存';
+          if (!isZero) {
+            if (it.date) {
+              const days = calcDaysSince(it.date);
+              metaText = `${formatShortDate(it.date)} · ${days}天`;
             } else {
-              subBtn.textContent = '點此補填日期';
+              metaText = '未記日期';
             }
-            subBtn.addEventListener('click', () => openDateSheet(item));
-            info.appendChild(subBtn);
-
-            left.appendChild(info);
-            row.appendChild(left);
-
-            // 中欄：絕對水平置中的放大數量
-            const qtyBtn = document.createElement('button');
-            qtyBtn.type = 'button';
-            qtyBtn.className = 'qty-display';
-            qtyBtn.setAttribute('aria-label', `修改 ${item.name} 數量`);
-
-            const numSpan = document.createElement('span');
-            numSpan.className = 'qty-num';
-            numSpan.textContent = formatQty(item.qty);
-
-            const unitSpan = document.createElement('span');
-            unitSpan.className = 'qty-unit';
-            unitSpan.textContent = unit;
-
-            qtyBtn.appendChild(numSpan);
-            qtyBtn.appendChild(unitSpan);
-            qtyBtn.addEventListener('click', () => openQtySheet(item));
-            row.appendChild(qtyBtn);
-
-            // 右欄：減與加按鈕
-            const actions = document.createElement('div');
-            actions.className = 'item-actions';
-
-            const minusBtn = document.createElement('button');
-            minusBtn.type = 'button';
-            minusBtn.className = 'step-btn is-minus';
-            minusBtn.textContent = `-${step}`;
-            minusBtn.disabled = isZero;
-            minusBtn.addEventListener('click', () => adjustQty(item.id, -step));
-
-            const plusBtn = document.createElement('button');
-            plusBtn.type = 'button';
-            plusBtn.className = 'step-btn is-plus';
-            plusBtn.textContent = '+1';
-            plusBtn.addEventListener('click', () => adjustQty(item.id, 1));
-
-            actions.appendChild(minusBtn);
-            actions.appendChild(plusBtn);
-            row.appendChild(actions);
-
-            listCard.appendChild(row);
-          });
-        }
-
-        // 5. 渲染補貨日期紀錄
-        renderRestockLogs();
-      }
-
-      function renderRestockLogs() {
-        const container = document.getElementById('logTagsContainer');
-        container.innerHTML = '';
-
-        const sortedLogs = [...state.restockLogs].sort((a, b) => b.date.localeCompare(a.date));
-
-        if (sortedLogs.length === 0) {
-          const empty = document.createElement('span');
-          empty.className = 'log-empty';
-          empty.textContent = '尚未有補貨紀錄';
-          container.appendChild(empty);
-          return;
-        }
-
-        sortedLogs.forEach((log) => {
-          const days = getDaysDiff(log.date);
-          const daysText = days === 0 ? '今天' : `${days}天前`;
-
-          const tag = document.createElement('div');
-          tag.className = 'log-tag';
-
-          const textSpan = document.createElement('span');
-          textSpan.textContent = `${formatFullSlashDate(log.date)} (${daysText})`;
-          tag.appendChild(textSpan);
-
-          if (log.note) {
-            const noteSpan = document.createElement('span');
-            noteSpan.className = 'log-tag-note';
-            noteSpan.textContent = log.note;
-            tag.appendChild(noteSpan);
           }
 
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'log-tag-del';
-          delBtn.textContent = '×';
-          delBtn.setAttribute('aria-label', '刪除此筆補貨紀錄');
-          delBtn.addEventListener('click', () => {
-            state.restockLogs = state.restockLogs.filter((r) => r.id !== log.id);
-            saveState();
-            renderRestockLogs();
-          });
-          tag.appendChild(delBtn);
+          const rightControls = editMode
+            ? `<div class="edit-actions">
+                 <button class="btn-mini" type="button" onclick="openEditModal('${it.id}')">修改</button>
+                 <button class="btn-mini danger" type="button" onclick="deleteItem('${it.id}')">刪</button>
+               </div>`
+            : `<div class="item-controls">
+                 <button class="step-btn minus" type="button" ${isZero ? 'disabled' : ''} onclick="adjustQty('${it.id}', ${-step})">-${stepLabel}</button>
+                 <button class="step-btn plus" type="button" onclick="adjustQty('${it.id}', ${step})">+${stepLabel}</button>
+               </div>`;
 
-          container.appendChild(tag);
-        });
+          return `
+            <div class="item-row ${isZero ? 'zero' : ''}">
+              <div class="item-info" onclick="openEditModal('${it.id}')">
+                <div class="item-name">${escapeHtml(it.name)}</div>
+                <div class="item-meta">${metaText}</div>
+              </div>
+              <div class="item-qty" onclick="openEditModal('${it.id}')">
+                <span class="item-qty-num">${formatQty(it.qty)}</span>
+                <span class="item-qty-unit">${escapeHtml(it.unit)}</span>
+              </div>
+              ${rightControls}
+            </div>
+          `;
+        }).join('');
       }
 
-      /* =========================================
-         數量調整邏輯
-         ========================================= */
-      function adjustQty(id, delta) {
-        const item = state.items.find((x) => x.id === id);
-        if (!item) return;
-
-        const prevQty = item.qty;
-        const nextQty = Math.max(0, Math.round((prevQty + delta) * 10) / 10);
-        item.qty = nextQty;
-
-        // 從 0 補貨時自動帶入今天日期
-        if (prevQty === 0 && nextQty > 0) {
-          item.date = getTodayISO();
-        } else if (nextQty === 0) {
-          item.date = '';
-        }
-
-        saveState();
-        render();
+      // 6. 補貨紀錄
+      const histEl = document.getElementById('restockHistory');
+      if (!state.restockDates.length) {
+        histEl.innerHTML = '<span>尚無補貨紀錄</span>';
+      } else {
+        histEl.innerHTML = '<span>最近補貨：</span>' + state.restockDates.slice(0, 5)
+          .map(d => `<span class="restock-tag">${d.replaceAll('-', '/')}</span>`)
+          .join('');
       }
 
-      /* =========================================
-         Bottom Sheets 開關與表單事件
-         ========================================= */
-      function openSheet(id) {
-        document.getElementById(id).classList.add('is-open');
+      // 7. 設定彈窗按鈕狀態
+      document.getElementById('themePinkBtn').classList.toggle('active', state.theme === 'pink');
+      document.getElementById('themeStarlightBtn').classList.toggle('active', state.theme === 'starlight');
+      document.getElementById('step1Btn').classList.toggle('active', state.step === 1);
+      document.getElementById('stepHalfBtn').classList.toggle('active', state.step === 0.5);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 核心：加減庫存時絕不重新排序（鎖定 displayOrder）
+    window.adjustQty = function(id, delta) {
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+      const prev = Number(item.qty) || 0;
+      const next = Math.max(0, Math.round((prev + delta) * 10) / 10);
+      item.qty = next;
+      // 若從 0 補貨變成 > 0，自動帶入今天日期
+      if (prev === 0 && next > 0 && !item.date) {
+        item.date = getTodayISO();
       }
-
-      function closeSheet(id) {
-        document.getElementById(id).classList.remove('is-open');
-      }
-
-      document.querySelectorAll('.sheet-backdrop').forEach((backdrop) => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) {
-            backdrop.classList.remove('is-open');
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-close]').forEach((btn) => {
-        btn.addEventListener('click', () => closeSheet(btn.getAttribute('data-close')));
-      });
-
-      // 切換編輯模式
-      document.getElementById('editModeBtn').addEventListener('click', () => {
-        isEditMode = !isEditMode;
-        render();
-      });
-
-      // 開啟新增麵包 Sheet
-      document.getElementById('addBreadBtn').addEventListener('click', () => {
-        document.getElementById('newBreadName').value = '';
-        document.getElementById('newBreadQty').value = '1';
-        document.getElementById('newBreadDate').value = getTodayISO();
-        setNewBreadType('euro');
-        openSheet('addSheet');
-      });
-
-      function setNewBreadType(type) {
-        newBreadType = type;
-        document.getElementById('typeEuroBtn').classList.toggle('is-selected', type === 'euro');
-        document.getElementById('typeSourdoughBtn').classList.toggle('is-selected', type === 'sourdough');
-        document.getElementById('newBreadQty').step = type === 'euro' ? '0.5' : '1';
-      }
-
-      document.getElementById('typeEuroBtn').addEventListener('click', () => setNewBreadType('euro'));
-      document.getElementById('typeSourdoughBtn').addEventListener('click', () => setNewBreadType('sourdough'));
-
-      document.getElementById('addBreadForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('newBreadName').value.trim();
-        const qtyVal = parseFloat(document.getElementById('newBreadQty').value);
-        const dateVal = document.getElementById('newBreadDate').value;
-        if (!name || isNaN(qtyVal) || qtyVal < 0) return;
-
-        const maxOrder = state.items.reduce((max, item) => Math.max(max, item.order ?? 0), -1);
-        state.items.push({
-          id: 'b_' + Date.now(),
-          name,
-          type: newBreadType,
-          qty: Math.round(qtyVal * 10) / 10,
-          date: qtyVal > 0 ? (dateVal || getTodayISO()) : '',
-          order: maxOrder + 1
-        });
-
-        saveState();
-        render();
-        closeSheet('addSheet');
-        showToast(`已新增「${name}」`);
-      });
-
-      // 開啟修改日期 Sheet
-      function openDateSheet(item) {
-        activeItemId = item.id;
-        document.getElementById('editDateLabel').textContent = `${item.name} 的冷凍日期`;
-        document.getElementById('editDateInput').value = item.date || getTodayISO();
-        openSheet('dateSheet');
-      }
-
-      document.getElementById('setTodayBtn').addEventListener('click', () => {
-        document.getElementById('editDateInput').value = getTodayISO();
-      });
-
-      document.getElementById('editDateForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const item = state.items.find((x) => x.id === activeItemId);
-        if (item) {
-          item.date = document.getElementById('editDateInput').value;
-          saveState();
-          render();
-        }
-        closeSheet('dateSheet');
-      });
-
-      // 開啟修改數量 Sheet
-      function openQtySheet(item) {
-        activeItemId = item.id;
-        const unit = item.type === 'euro' ? '顆' : '片';
-        document.getElementById('editQtyLabel').textContent = `${item.name}（單位：${unit}）`;
-        const input = document.getElementById('editQtyInput');
-        input.value = formatQty(item.qty);
-        openSheet('qtySheet');
-        setTimeout(() => input.focus(), 60);
-      }
-
-      document.getElementById('editQtyForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const item = state.items.find((x) => x.id === activeItemId);
-        const val = parseFloat(document.getElementById('editQtyInput').value);
-        if (item && !isNaN(val) && val >= 0) {
-          const prevQty = item.qty;
-          item.qty = Math.round(val * 10) / 10;
-          if (prevQty === 0 && item.qty > 0 && !item.date) {
-            item.date = getTodayISO();
-          } else if (item.qty === 0) {
-            item.date = '';
-          }
-          saveState();
-          render();
-        }
-        closeSheet('qtySheet');
-      });
-
-      // 開啟新增補貨紀錄 Sheet
-      document.getElementById('addLogBtn').addEventListener('click', () => {
-        document.getElementById('logDateInput').value = getTodayISO();
-        document.getElementById('logNoteInput').value = '';
-        openSheet('logSheet');
-      });
-
-      document.getElementById('addLogForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dateVal = document.getElementById('logDateInput').value;
-        const noteVal = document.getElementById('logNoteInput').value.trim();
-        if (!dateVal) return;
-
-        state.restockLogs.push({
-          id: 'r_' + Date.now(),
-          date: dateVal,
-          note: noteVal
-        });
-        saveState();
-        renderRestockLogs();
-        closeSheet('logSheet');
-        showToast('已新增補貨紀錄');
-      });
-
-      // 開啟設定 Sheet
-      document.getElementById('settingsBtn').addEventListener('click', () => {
-        document.getElementById('euroThresholdInput').value = state.euroThreshold;
-        document.getElementById('sourdoughThresholdInput').value = state.sourdoughThreshold;
-        document.getElementById('resetConfirmBox').classList.remove('is-open');
-        applyTheme();
-        openSheet('settingsSheet');
-      });
-
-      document.getElementById('euroThresholdInput').addEventListener('change', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!isNaN(val) && val >= 0) {
-          state.euroThreshold = val;
-          saveState();
-          render();
-        }
-      });
-
-      document.getElementById('sourdoughThresholdInput').addEventListener('change', (e) => {
-        const val = parseFloat(e.target.value);
-        if (!isNaN(val) && val >= 0) {
-          state.sourdoughThreshold = val;
-          saveState();
-          render();
-        }
-      });
-
-      document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.theme = btn.getAttribute('data-theme-choice');
-          saveState();
-          render();
-        });
-      });
-
-      // 複製缺貨清單（相容 iFrame 與行動瀏覽器）
-      document.getElementById('copyRestockBtn').addEventListener('click', () => {
-        const outOfStock = state.items.filter((x) => x.qty <= 0);
-        const text = outOfStock.length > 0
-          ? '冷凍庫缺貨清單：\n' + outOfStock.map((x) => `・${x.name}`).join('\n')
-          : '目前所有麵包品項皆有庫存！';
-
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(outOfStock.length > 0 ? `已複製 ${outOfStock.length} 項缺貨清單` : '目前皆有庫存，已複製訊息');
-        } catch (err) {
-          showToast('複製失敗，請手動記錄');
-        }
-        document.body.removeChild(ta);
-      });
-
-      // 匯出 JSON 備份
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        try {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `bread_inventory_${getTodayISO()}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('已匯出 JSON 備份');
-        } catch (err) {
-          showToast('匯出失敗');
-        }
-      });
-
-      // 匯入 JSON 備份
-      const importFileInput = document.getElementById('importFileInput');
-      document.getElementById('importJsonBtn').addEventListener('click', () => {
-        importFileInput.value = '';
-        importFileInput.click();
-      });
-
-      importFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            if (!parsed || !Array.isArray(parsed.items)) {
-              showToast('檔案格式不正確');
-              return;
-            }
-            state = {
-              theme: parsed.theme === 'mystic' ? 'mystic' : 'pink',
-              euroThreshold: typeof parsed.euroThreshold === 'number' ? parsed.euroThreshold : 1,
-              sourdoughThreshold: typeof parsed.sourdoughThreshold === 'number' ? parsed.sourdoughThreshold : 3,
-              items: parsed.items,
-              restockLogs: Array.isArray(parsed.restockLogs) ? parsed.restockLogs : []
-            };
-            saveState();
-            render();
-            closeSheet('settingsSheet');
-            showToast('已成功匯入備份');
-          } catch (err) {
-            showToast('無法解析 JSON 檔案');
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      // 重設預設資料（使用內嵌確認框，不使用原生 confirm）
-      document.getElementById('resetTriggerBtn').addEventListener('click', () => {
-        document.getElementById('resetConfirmBox').classList.add('is-open');
-      });
-
-      document.getElementById('cancelResetBtn').addEventListener('click', () => {
-        document.getElementById('resetConfirmBox').classList.remove('is-open');
-      });
-
-      document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        state = getDefaultState();
-        isEditMode = false;
-        saveState();
-        render();
-        closeSheet('settingsSheet');
-        showToast('已重設為預設資料');
-      });
-
-      // 初次載入渲染
+      saveState();
       render();
-    })();
+    };
+
+    window.openEditModal = function(id) {
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+      document.getElementById('itemModalTitle').textContent = '編輯麵包';
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('itemName').value = item.name;
+      document.getElementById('itemCategory').value = item.category;
+      document.getElementById('itemUnit').value = item.unit;
+      document.getElementById('itemQty').value = item.qty;
+      document.getElementById('itemDate').value = item.date || '';
+      openModal('itemModal');
+    };
+
+    window.deleteItem = function(id) {
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+      if (!confirm(`確定要刪除「${item.name}」嗎？`)) return;
+      state.items = state.items.filter(it => it.id !== id);
+      syncDisplayOrder(false);
+      saveState();
+      render();
+      showToast('已刪除品項');
+    };
+
+    window.openModal = function(id) {
+      document.getElementById(id).classList.add('open');
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    window.setTheme = function(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      saveState();
+      render();
+    };
+
+    window.setStep = function(step) {
+      state.step = step;
+      saveState();
+      render();
+      showToast(`已切換為 ±${step}`);
+    };
+
+    window.copyOutOfStock = function() {
+      const zeros = state.items.filter(it => (Number(it.qty) || 0) <= 0);
+      if (!zeros.length) {
+        showToast('目前沒有缺貨品項');
+        return;
+      }
+      const text = '【冷凍庫缺貨麵包】\n' + zeros.map(it => `・${it.name}`).join('\n');
+      copyText(text, `已複製 ${zeros.length} 項缺貨清單`);
+    };
+
+    window.exportBackup = function() {
+      const json = JSON.stringify(state, null, 2);
+      copyText(json, '已複製 JSON 備份，請貼到備忘錄保存');
+    };
+
+    window.toggleImportBox = function() {
+      const box = document.getElementById('importBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    };
+
+    window.confirmImport = function() {
+      const text = document.getElementById('importTextarea').value.trim();
+      if (!text) return;
+      try {
+        const parsed = JSON.parse(text);
+        if (!parsed || !Array.isArray(parsed.items)) throw new Error('格式不符');
+        state.items = parsed.items;
+        state.restockDates = Array.isArray(parsed.restockDates) ? parsed.restockDates : [];
+        if (parsed.theme) state.theme = parsed.theme;
+        if (parsed.step) state.step = parsed.step;
+        document.documentElement.setAttribute('data-theme', state.theme);
+        syncDisplayOrder(true);
+        saveState();
+        render();
+        document.getElementById('importTextarea').value = '';
+        document.getElementById('importBox').style.display = 'none';
+        closeModal('settingsModal');
+        showToast('備份還原成功');
+      } catch (e) {
+        alert('JSON 格式有誤，請確認有完整貼上備份內容。');
+      }
+    };
+
+    window.resetDefaults = function() {
+      if (!confirm('確定要清空目前紀錄並恢復初始 9 款麵包嗎？')) return;
+      state.items = DEFAULT_ITEMS.map(it => ({ ...it }));
+      state.restockDates = [];
+      syncDisplayOrder(true);
+      saveState();
+      render();
+      closeModal('settingsModal');
+      showToast('已恢復初始預設資料');
+    };
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    // 事件綁定
+    document.getElementById('editToggleBtn').addEventListener('click', () => {
+      editMode = !editMode;
+      render();
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      openModal('settingsModal');
+    });
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      document.getElementById('itemModalTitle').textContent = '新增麵包';
+      document.getElementById('editItemId').value = '';
+      document.getElementById('itemName').value = '';
+      document.getElementById('itemCategory').value = 'sourdough';
+      document.getElementById('itemUnit').value = '片';
+      document.getElementById('itemQty').value = 1;
+      document.getElementById('itemDate').value = getTodayISO();
+      openModal('itemModal');
+    });
+
+    document.getElementById('itemCategory').addEventListener('change', (e) => {
+      document.getElementById('itemUnit').value = e.target.value === 'artisan' ? '顆' : '片';
+    });
+
+    document.getElementById('itemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editItemId').value;
+      const name = document.getElementById('itemName').value.trim();
+      const category = document.getElementById('itemCategory').value;
+      const unit = document.getElementById('itemUnit').value;
+      const qty = Math.max(0, Number(document.getElementById('itemQty').value) || 0);
+      const date = document.getElementById('itemDate').value;
+
+      if (!name) return;
+
+      if (id) {
+        const item = state.items.find(it => it.id === id);
+        if (item) {
+          item.name = name;
+          item.category = category;
+          item.unit = unit;
+          item.qty = qty;
+          item.date = date;
+        }
+        showToast('已更新品項');
+      } else {
+        const newId = 'b_' + Date.now();
+        state.items.unshift({ id: newId, name, category, unit, qty, date });
+        syncDisplayOrder(false);
+        showToast('已新增品項');
+      }
+
+      saveState();
+      render();
+      closeModal('itemModal');
+    });
+
+    // 手動一鍵重新排序
+    document.getElementById('sortBtn').addEventListener('click', () => {
+      if (!isOrderDirty()) return;
+      syncDisplayOrder(true);
+      render();
+      showToast('已依數量重新排序');
+    });
+
+    // 點擊上方統計卡片可快速篩選分類
+    document.getElementById('cardArtisan').addEventListener('click', () => {
+      activeFilter = activeFilter === 'artisan' ? 'all' : 'artisan';
+      render();
+    });
+    document.getElementById('cardSourdough').addEventListener('click', () => {
+      activeFilter = activeFilter === 'sourdough' ? 'all' : 'sourdough';
+      render();
+    });
+
+    // 補貨日期紀錄
+    document.getElementById('restockDateInput').value = getTodayISO();
+    document.getElementById('restockSaveBtn').addEventListener('click', () => {
+      const val = document.getElementById('restockDateInput').value;
+      if (!val) return;
+      state.restockDates = [val, ...state.restockDates.filter(d => d !== val)].slice(0, 10);
+      saveState();
+      render();
+      showToast(`已記錄補貨日期 ${val.replaceAll('-', '/')}`);
+    });
+
+    // 點擊彈窗外部關閉
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) el.classList.remove('open');
+      });
+    });
+
+    // 啟動初始化
+    loadState();
+    render();
   </script>
 </body>
 </html>
